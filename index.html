@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080a0d">
+<title>IK Coaching V1</title>
+<style>
+:root{
+  --bg:#080a0d;--card:#12161b;--card2:#171c22;--line:#2a3038;
+  --gold:#d9aa3e;--gold2:#f0c765;--txt:#f5f7f8;--muted:#9aa2ad;--ok:#7edb8e;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{min-height:100vh}
+.app{max-width:500px;margin:auto;min-height:100vh;padding:18px 16px 94px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}.logo{font-weight:950;font-size:34px;color:var(--gold);letter-spacing:-2px}
+.badge{font-size:11px;border:1px solid #5b481d;color:var(--gold);border-radius:999px;padding:5px 8px;font-weight:800}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,var(--gold2),var(--gold));color:#101216;display:grid;place-items:center;font-weight:900}
+h1{font-size:27px;line-height:1.1;margin:22px 0 6px} h2{margin:0}
+.muted{color:var(--muted)} .tiny{font-size:12px}.small{font-size:13px}
+.card,.hero{background:linear-gradient(145deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px}
+.hero h2{font-size:30px;margin:7px 0 5px}.eyebrow{font-size:12px;font-weight:900;color:var(--gold);letter-spacing:.4px}
+.btn{width:100%;border:0;border-radius:14px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#111318;font-weight:950;font-size:15px;padding:14px 16px;margin-top:14px}
+.btn.secondary{background:#20262d;color:var(--txt);border:1px solid #333a43}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid #5f4b1e}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#0d1115;border:1px solid #252b32;border-radius:14px;padding:13px}
+.metric b{display:block;font-size:24px;margin-top:6px}.progress{height:9px;background:#252a31;border-radius:999px;overflow:hidden;margin-top:11px}.progress span{display:block;height:100%;background:var(--gold)}
+.sectionTitle{display:flex;justify-content:space-between;align-items:center;margin-top:20px}.sectionTitle h3{margin:0;font-size:17px}.link{color:var(--gold);font-size:13px;font-weight:800}
+.exercise{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #242a31}.exercise:last-child{border-bottom:0}
+.thumb{width:58px;height:58px;border-radius:13px;background:linear-gradient(145deg,#242b33,#171b21);display:grid;place-items:center;font-size:28px;flex:0 0 auto}
+.exinfo{flex:1;min-width:0}.exname{font-weight:850}.meta{font-size:12.5px;color:var(--muted);margin-top:4px}.pill{font-size:11px;border:1px solid #604c20;color:var(--gold);border-radius:999px;padding:6px 8px;font-weight:850}
+.screen{display:none}.screen.active{display:block}.back{color:var(--gold);font-weight:850;margin:6px 0 16px;display:inline-block}
+.video{height:225px;border-radius:20px;background:radial-gradient(circle at 50% 40%,#37404a,#11151a 70%);display:grid;place-items:center;border:1px solid #303741;position:relative;overflow:hidden}
+.video .play{width:76px;height:76px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:31px;padding-left:5px}
+.video .caption{position:absolute;bottom:12px;left:12px;right:12px;background:rgba(8,10,13,.72);border:1px solid #2f353d;border-radius:12px;padding:9px 10px;font-size:12px;color:#d6dbe0}
+.tech li{margin:10px 0;color:#dce0e4}
+.setrow{display:grid;grid-template-columns:48px 1fr 1fr 42px;gap:8px;align-items:center;margin-top:8px}
+.field{background:#0c1014;border:1px solid #303740;border-radius:12px;padding:10px}.field input{width:100%;background:transparent;border:0;outline:0;color:white;font-size:20px;font-weight:850}
+.check{width:38px;height:38px;border-radius:10px;background:#1d242b;border:1px solid #3b434c;color:var(--gold);display:grid;place-items:center;font-weight:950}
+.check.done{background:var(--gold);color:#101216}
+.timerBox{text-align:center}.timer{font-size:46px;font-weight:950;letter-spacing:1px;margin:6px 0}.timerBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chart{height:170px;display:flex;align-items:flex-end;gap:8px;padding:12px 6px 0}.bar{flex:1;background:linear-gradient(var(--gold2),var(--gold));border-radius:7px 7px 2px 2px;min-height:12px;position:relative}.bar span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted)}
+.meal{padding:12px 0;border-bottom:1px solid #242a31}.meal:last-child{border:0}.meal b{display:block}.meal .meta{margin-top:5px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(500px,100%);background:#0d1115;border-top:1px solid #2b3037;display:grid;grid-template-columns:repeat(5,1fr);padding:9px 4px max(16px,env(safe-area-inset-bottom));z-index:10}
+.nav button{background:transparent;border:0;color:var(--muted);font-size:10px;padding:4px 0}.nav button.active{color:var(--gold);font-weight:850}.nav .ico{font-size:19px;display:block;margin-bottom:3px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:#1a2026;border:1px solid #343b44;padding:10px 14px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;color:#fff;z-index:20;font-size:13px}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="app">
+
+<section id="home" class="screen active">
+  <div class="top">
+    <div class="brand"><div class="logo">IK</div><div class="badge">COACHING V1</div></div>
+    <div class="avatar">IK</div>
+  </div>
+  <h1>Labas, Tomai 👋</h1>
+  <div class="muted">Šiandien — jėga, technika ir progresas.</div>
+
+  <div class="hero">
+    <div class="eyebrow">ŠIANDIENOS TRENIRUOTĖ</div>
+    <h2>PUSH</h2>
+    <div class="muted">Krūtinė • Pečiai • Tricepsas · ~55 min</div>
+    <button class="btn" onclick="go('workout')">PRADĖTI TRENIRUOTĘ →</button>
+  </div>
+
+  <div class="grid2">
+    <div class="card metric"><span class="tiny muted">SAVAITĖ</span><b>4 / 6</b><div class="progress"><span style="width:67%"></span></div></div>
+    <div class="card metric"><span class="tiny muted">SVORIS</span><b id="homeWeight">84.2 kg</b><div class="tiny" style="color:var(--ok);margin-top:7px">−1.3 kg</div></div>
+  </div>
+
+  <div class="sectionTitle"><h3>Artimiausia treniruotė</h3><span class="link" onclick="go('workout')">Atidaryti</span></div>
+  <div class="card">
+    <div class="exercise"><div class="thumb">🏋️</div><div class="exinfo"><div class="exname">Dumbbell Shoulder Press</div><div class="meta">3 × 8–10 · 90 s</div></div><div class="pill">VIDEO</div></div>
+    <div class="exercise"><div class="thumb">💪</div><div class="exinfo"><div class="exname">Incline Dumbbell Press</div><div class="meta">3 × 8–10 · 90 s</div></div><div class="pill">VIDEO</div></div>
+  </div>
+</section>
+
+<section id="workout" class="screen">
+  <span class="back" onclick="go('home')">← Pagrindinis</span>
+  <h1>PUSH treniruotė</h1><div class="muted">6 pratimai · ~55 min</div>
+  <div class="card" id="exerciseList"></div>
+  <div class="card timerBox">
+    <div class="eyebrow">POILSIO LAIKMATIS</div>
+    <div class="timer" id="timer">01:30</div>
+    <div class="timerBtns"><button class="btn secondary" onclick="startTimer(90)">90 s</button><button class="btn ghost" onclick="stopTimer()">STOP</button></div>
+  </div>
+</section>
+
+<section id="detail" class="screen">
+  <span class="back" onclick="go('workout')">← Treniruotė</span>
+  <h1 id="detailName">Pratimas</h1>
+  <div class="video" onclick="openVideo()">
+    <div class="play">▶</div>
+    <div class="caption">Spausk — atidarys pratimo demonstracijos biblioteką naršyklėje.</div>
+  </div>
+  <div class="card tech">
+    <div class="eyebrow">TECHNIKA</div>
+    <ul id="techList"></ul>
+  </div>
+  <div class="card">
+    <div class="eyebrow">SERIJŲ REGISTRAVIMAS</div>
+    <div id="sets"></div>
+    <button class="btn" onclick="saveExercise()">IŠSAUGOTI PRATIMĄ ✓</button>
+  </div>
+</section>
+
+<section id="nutrition" class="screen">
+  <h1>Mityba</h1><div class="muted">Dienos planas · demonstracinė versija</div>
+  <div class="card">
+    <div class="meal"><b>08:00 · Pusryčiai</b><div class="meta">Avižos, graikiškas jogurtas, uogos · ~520 kcal</div></div>
+    <div class="meal"><b>12:30 · Pietūs</b><div class="meta">Vištiena, ryžiai, daržovės · ~650 kcal</div></div>
+    <div class="meal"><b>16:30 · Užkandis</b><div class="meta">Varškė, bananas · ~320 kcal</div></div>
+    <div class="meal"><b>19:30 · Vakarienė</b><div class="meta">Lašiša, bulvės, salotos · ~610 kcal</div></div>
+  </div>
+  <div class="card"><div class="grid2"><div class="metric"><span class="tiny muted">KALORIJOS</span><b>2100</b></div><div class="metric"><span class="tiny muted">BALTYMAI</span><b>165 g</b></div></div></div>
+</section>
+
+<section id="progressScreen" class="screen">
+  <h1>Progresas</h1><div class="muted">Svoris ir treniruočių rezultatai</div>
+  <div class="card">
+    <div class="eyebrow">SVORIO TENDENCIJA</div>
+    <div class="chart">
+      <div class="bar" style="height:88%"><span>1 sav.</span></div>
+      <div class="bar" style="height:82%"><span>2 sav.</span></div>
+      <div class="bar" style="height:76%"><span>3 sav.</span></div>
+      <div class="bar" style="height:68%"><span>4 sav.</span></div>
+      <div class="bar" style="height:61%"><span>5 sav.</span></div>
+      <div class="bar" style="height:56%"><span>6 sav.</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="eyebrow">ĮVESTI ŠIANDIENOS SVORĮ</div>
+    <div class="field" style="margin-top:10px"><input id="weightInput" type="number" step="0.1" value="84.2"></div>
+    <button class="btn" onclick="saveWeight()">IŠSAUGOTI</button>
+  </div>
+</section>
+
+<section id="coach" class="screen">
+  <h1>Treneris</h1><div class="muted">IK Coaching demo trenerio pusė</div>
+  <div class="card">
+    <div class="eyebrow">KLIENTO BŪKLĖ</div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="metric"><span class="tiny muted">IŠSAUGOTI PRATIMAI</span><b id="doneCount">0</b></div>
+      <div class="metric"><span class="tiny muted">SVORIS</span><b id="coachWeight">84.2</b></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="eyebrow">TRENERIO PASTABA</div>
+    <div class="field" style="margin-top:10px"><input id="coachNote" value="Kitą savaitę +2.5 kg spaudimuose."></div>
+    <button class="btn" onclick="saveCoachNote()">IŠSAUGOTI PASTABĄ</button>
+    <div class="small muted" id="notePreview" style="margin-top:10px"></div>
+  </div>
+</section>
+
+</div>
+
+<nav class="nav">
+  <button id="nav-home" class="active" onclick="go('home')"><span class="ico">⌂</span>Pagrindinis</button>
+  <button id="nav-workout" onclick="go('workout')"><span class="ico">↻</span>Treniruotės</button>
+  <button id="nav-nutrition" onclick="go('nutrition')"><span class="ico">▣</span>Mityba</button>
+  <button id="nav-progressScreen" onclick="go('progressScreen')"><span class="ico">▥</span>Progresas</button>
+  <button id="nav-coach" onclick="go('coach')"><span class="ico">♚</span>Treneris</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const EXERCISES = [
+ {name:"Dumbbell Shoulder Press",sets:3,reps:"8–10",rest:90,query:"dumbbell shoulder press",
+  tech:["Sėdėk stabiliai ir išlaikyk neutralią nugarą.","Alkūnes laikyk kontroliuojamoje padėtyje.","Neleisk hanteliams susiliesti viršuje.","Leisk svorį lėtai ir kontroliuotai."]},
+ {name:"Incline Dumbbell Press",sets:3,reps:"8–10",rest:90,query:"incline dumbbell press",
+  tech:["Mentės lengvai sutrauktos.","Pėdos tvirtai remiasi į grindis.","Leisk hantelius kontroliuotai.","Spausk neatsiplėšdamas nuo suoliuko."]},
+ {name:"Lateral Raise",sets:3,reps:"12–15",rest:60,query:"dumbbell lateral raise",
+  tech:["Alkūnės lengvai sulenktos.","Kelk iki maždaug pečių aukščio.","Nenaudok impulso.","Kontroliuok nuleidimą."]},
+ {name:"Triceps Rope Pushdown",sets:3,reps:"10–12",rest:60,query:"rope triceps pushdown",
+  tech:["Alkūnės lieka prie šonų.","Pečiai stabilūs.","Apačioje pilnai ištiesk rankas.","Grįžk lėtai."]},
+ {name:"Cable Fly",sets:3,reps:"12–15",rest:60,query:"cable fly",
+  tech:["Krūtinė pakelta.","Alkūnės lengvai sulenktos.","Judesį atlik per peties sąnarį.","Nesuspausk per agresyviai."]},
+ {name:"Push-up",sets:3,reps:"AMRAP",rest:60,query:"push up",
+  tech:["Kūnas viena linija.","Delnai po pečiais arba kiek plačiau.","Leisk krūtinę kontroliuotai.","Neleisk klubams kristi."]}
+];
+let current=0,timerInt=null,remaining=90;
+
+function go(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ const n=document.getElementById('nav-'+id); if(n)n.classList.add('active');
+ if(id==='coach')refreshCoach();
+ scrollTo(0,0);
+}
+function renderExercises(){
+ const box=document.getElementById('exerciseList'); box.innerHTML='';
+ EXERCISES.forEach((e,i)=>{
+   const d=document.createElement('div'); d.className='exercise';
+   d.innerHTML=`<div class="thumb">${i%2?'💪':'🏋️'}</div><div class="exinfo"><div class="exname">${e.name}</div><div class="meta">${e.sets} × ${e.reps} · ${e.rest} s</div></div><div class="pill">ATIDARYTI</div>`;
+   d.onclick=()=>openExercise(i); box.appendChild(d);
+ });
+}
+function openExercise(i){
+ current=i; const e=EXERCISES[i]; document.getElementById('detailName').textContent=e.name;
+ document.getElementById('techList').innerHTML=e.tech.map(x=>`<li>${x}</li>`).join('');
+ const sets=document.getElementById('sets'); sets.innerHTML='';
+ for(let s=1;s<=e.sets;s++){
+   const saved=(JSON.parse(localStorage.getItem('ik_sets')||'{}')[e.name]||[])[s-1]||{};
+   const row=document.createElement('div'); row.className='setrow';
+   row.innerHTML=`<b>${s}</b><div class="field"><span class="tiny muted">REPS</span><input id="r${s}" type="number" value="${saved.reps||''}" placeholder="${e.reps.replace('–','-')}"></div><div class="field"><span class="tiny muted">KG</span><input id="k${s}" type="number" step="0.5" value="${saved.kg||''}" placeholder="0"></div><div class="check ${saved.done?'done':''}" id="c${s}" onclick="toggleSet(${s})">✓</div>`;
+   sets.appendChild(row);
+ }
+ go('detail');
+}
+function toggleSet(s){document.getElementById('c'+s).classList.toggle('done')}
+function saveExercise(){
+ const e=EXERCISES[current], arr=[];
+ for(let s=1;s<=e.sets;s++) arr.push({reps:document.getElementById('r'+s).value,kg:document.getElementById('k'+s).value,done:document.getElementById('c'+s).classList.contains('done')});
+ const all=JSON.parse(localStorage.getItem('ik_sets')||'{}'); all[e.name]=arr; localStorage.setItem('ik_sets',JSON.stringify(all));
+ localStorage.setItem('ik_done_count', String((+localStorage.getItem('ik_done_count')||0)+1)); toast('Pratimo rezultatai išsaugoti ✓');
+}
+function openVideo(){
+ const q=encodeURIComponent(EXERCISES[current].query);
+ window.open('https://exercise-database.zenithfits.com/exercises?search='+q,'_blank');
+}
+function startTimer(sec){stopTimer();remaining=sec;paintTimer();timerInt=setInterval(()=>{remaining--;paintTimer();if(remaining<=0){stopTimer();toast('Poilsis baigėsi 💪')}},1000)}
+function stopTimer(){if(timerInt)clearInterval(timerInt);timerInt=null}
+function paintTimer(){const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');document.getElementById('timer').textContent=`${m}:${s}`}
+function saveWeight(){const w=document.getElementById('weightInput').value;localStorage.setItem('ik_weight',w);document.getElementById('homeWeight').textContent=w+' kg';toast('Svoris išsaugotas')}
+function saveCoachNote(){const n=document.getElementById('coachNote').value;localStorage.setItem('ik_note',n);document.getElementById('notePreview').textContent=n;toast('Trenerio pastaba išsaugota')}
+function refreshCoach(){document.getElementById('doneCount').textContent=localStorage.getItem('ik_done_count')||'0';document.getElementById('coachWeight').textContent=localStorage.getItem('ik_weight')||'84.2';const n=localStorage.getItem('ik_note')||'Kitą savaitę +2.5 kg spaudimuose.';document.getElementById('coachNote').value=n;document.getElementById('notePreview').textContent=n}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
+renderExercises(); refreshCoach(); paintTimer();
+</script>
+</body>
+</html>
